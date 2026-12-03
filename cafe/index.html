@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лос Поллос Эрманос — Доставка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-strip">★ Los Pollos Hermanos ★ Доставка 24/7 ★</div>
+
+  <header class="header">
+    <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      <span class="logo-icon">🐔</span>
+      <span class="logo-text">ЛОС ПОЛЛОС ЭРМАНОС<small>Семейное кафе</small></span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#menu">Меню</a>
+      <a href="#promo">Акции</a>
+      <a href="#about">О нас</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="switch-btn" onclick="openOtherPart()">Секретная часть</button>
+      <button class="cart-btn" onclick="openCart()"> Корзина <span id="cart-count" class="cart-badge">0</span></button>
+      <button class="auth-btn" id="auth-btn" onclick="handleProfileClick()">Войти / Регистрация</button>
+    </div>
+  </header>
+
+  <!-- Секретная часть -->
+  <div class="other-overlay" id="other-overlay" onclick="if(event.target===this) closeOtherPart()">
+    <div class="other-modal">
+      <button class="other-close" onclick="closeOtherPart()">✕</button>
+      <h2>пп</h2>
+      <p>тут должна быть вставка для темной темы армана и семки.просто ссылка на темную </p>
+      <p class="other-note">ты умрешь и тд</p>
+    </div>
+  </div>
+
+  <!-- Регистрация / Вход -->
+  <div class="other-overlay" id="auth-overlay" onclick="if(event.target===this) closeAuth()">
+    <div class="other-modal">
+      <button class="other-close" onclick="closeAuth()">✕</button>
+      <h2>Регистрация / Вход</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-reg" onclick="switchAuthTab('reg')">Регистрация</button>
+        <button class="auth-tab" id="tab-log" onclick="switchAuthTab('log')">Вход</button>
+      </div>
+
+      <form id="auth-form-reg" onsubmit="submitRegistration(event)">
+        <div class="field-group">
+          <label>Ваше имя</label>
+          <input type="text" id="reg-name" placeholder="Густаво" maxlength="20" oninput="updateCount('reg-name','cnt-name',20)" required>
+          <small class="char-count"><span id="cnt-name">0</span>/20</small>
+        </div>
+        <div class="field-group">
+          <label>Телефон</label>
+          <input type="tel" id="reg-phone" placeholder="+7 (999) 123-45-67" maxlength="18" oninput="updateCount('reg-phone','cnt-phone',18)" required>
+          <small class="char-count"><span id="cnt-phone">0</span>/18</small>
+        </div>
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="heisenberg@example.com" maxlength="40" oninput="updateCount('reg-email','cnt-email',40)" required>
+          <small class="char-count"><span id="cnt-email">0</span>/40</small>
+        </div>
+        <div class="field-group">
+          <label>Пароль</label>
+          <input type="password" id="reg-pass" placeholder="Минимум 6 символов" minlength="6" maxlength="30" oninput="updateCount('reg-pass','cnt-pass',30)" required>
+          <small class="char-count"><span id="cnt-pass">0</span>/30</small>
+        </div>
+        <button type="submit" class="checkout-btn">Зарегистрироваться</button>
+      </form>
+
+      <form id="auth-form-log" class="hidden" onsubmit="submitLogin(event)">
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" id="log-email" placeholder="heisenberg@example.com" maxlength="40" required>
+        </div>
+        <div class="field-group">
+          <label>Пароль</label>
+          <input type="password" id="log-pass" placeholder="Ваш пароль" maxlength="30" required>
+        </div>
+        <button type="submit" class="checkout-btn">Войти</button>
+      </form>
+
+      <div id="auth-success" class="order-success hidden" style="margin-top:20px">
+        <h3>Успешно!</h3>
+        <p>Данные сохранены.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Окно профиля -->
+  <div class="other-overlay" id="profile-overlay" onclick="if(event.target===this) closeProfile()">
+    <div class="other-modal">
+      <button class="other-close" onclick="closeProfile()">✕</button>
+      <h2>Личный кабинет</h2>
+      
+      <div style="background: var(--paper); padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 2px dashed #d8c9a8;">
+        <p style="margin-bottom: 10px;"><b>Имя:</b> <span id="profile-name">—</span></p>
+        <p style="margin-bottom: 10px;"><b>Телефон:</b> <span id="profile-phone">—</span></p>
+        <p style="margin-bottom: 0;"><b>Email:</b> <span id="profile-email">—</span></p>
+      </div>
+      
+      <button class="checkout-btn" onclick="logout()" style="background: #2b1b0e; color: #f5c518;">Выйти из аккаунта</button>
+    </div>
+  </div>
+
+  <!-- Оплата -->
+  <div class="other-overlay" id="pay-overlay" onclick="if(event.target===this) closePay()">
+    <div class="other-modal">
+      <button class="other-close" onclick="closePay()">✕</button>
+      <h2>Оплата заказа</h2>
+      <p style="margin-bottom:16px">Сумма к оплате: <b id="pay-total">0 ₽</b></p>
+
+      <form id="pay-form" onsubmit="submitPayment(event)">
+        <div class="field-group">
+          <label>Номер карты</label>
+          <input type="text" id="pay-card" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this); updateCount('pay-card','cnt-card',19)" required>
+          <small class="char-count"><span id="cnt-card">0</span>/19</small>
+        </div>
+        <div class="row-2">
+          <div class="field-group">
+            <label>Срок действия</label>
+            <input type="text" id="pay-exp" placeholder="MM/YY" maxlength="5" oninput="formatExp(this)" required>
+          </div>
+          <div class="field-group">
+            <label>CVV</label>
+            <input type="password" id="pay-cvv" placeholder="***" maxlength="3" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Имя владельца</label>
+          <input type="text" id="pay-name" placeholder="GUSTAVO FRING" maxlength="30" oninput="updateCount('pay-name','cnt-payname',30)" required>
+          <small class="char-count"><span id="cnt-payname">0</span>/30</small>
+        </div>
+        <button type="submit" class="checkout-btn">Оплатить</button>
+      </form>
+
+      <div id="pay-success" class="order-success hidden" style="margin-top:20px">
+        <h3>Оплачено!</h3>
+        <p>Заказ успешно оплачен.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>Лос Поллос Эрманос</h1>
+    <p>Фирменная курица Густаво Фринга. Доставка от 15 до 60 минут.</p>
+    <a href="#menu" class="btn-yellow">Заказать сейчас</a>
+  </section>
+
+  <main class="main-container" id="menu">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="content">
+      <div class="section-head">
+        <h2 id="filter-title">Все товары</h2>
+        <span class="count">Найдено позиций: <span id="count-total">0</span></span>
+      </div>
+      <input type="text" id="search-input" class="search-box" placeholder="Поиск по меню..." oninput="onSearch()">
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </main>
+
+  <section class="anchor-section" id="promo">
+    <h2>Акции</h2>
+    <div class="promo-grid">
+      <div class="promo-card"><h3>−10% на первый заказ</h3><p>Промокод: <b>WERNERZIEGLER</b></p></div>
+      <div class="promo-card"><h3>2 крылышка по цене 1</h3><p>Каждый вторник. Саламанка одобряет.</p></div>
+      <div class="promo-card"><h3>Комбо «Гус» −20%</h3><p>Бургер + картошка + напиток по спеццене.</p></div>
+    </div>
+  </section>
+
+  <section class="anchor-section" id="about">
+    <h2>О ресторане</h2>
+    <p>Лос Поллос Эрманос — семейный бизнес с многолетней историей. «Смотреть на мир глазами орла» — наш девиз и гарантия качества. Мы никогда не подведём вас. Никогда.</p>
+  </section>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="if(event.target===this) closeCart()"></div>
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-head">
+      <h2>Ваша корзина</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cart-items-list"></div>
+    <div class="cart-total"><span>Итого:</span><span id="cart-total-val">0 ₽</span></div>
+    <button class="checkout-btn" onclick="showCheckout()">Оформить заказ</button>
+
+    <form id="order-form" class="hidden" onsubmit="submitOrder(event)">
+      <h3>Оформление заказа</h3>
+      <div class="field-group"><label>Имя</label><input type="text" id="f-name" placeholder="Ваше имя" maxlength="20" required></div>
+      <div class="field-group"><label>Телефон</label><input type="tel" id="f-phone" placeholder="Телефон" maxlength="18" required></div>
+      <div class="field-group"><label>Адрес доставки</label><input type="text" id="f-address" placeholder="Адрес доставки" maxlength="80" required></div>
+      <div class="field-group"><label>Промокод (необязательно)</label><input type="text" id="f-promo" placeholder="WERNERZIEGLER" maxlength="20"></div>
+      <button type="submit" class="checkout-btn">Подтвердить заказ</button>
+    </form>
+
+    <div id="order-success" class="order-success hidden">
+      <h3>Заказ оформлен!</h3>
+      <p>Курьер уже в пути.</p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
